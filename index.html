@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#00e28f" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: url("BC.png") center/cover no-repeat;
+      color: white;
+      font-family: 'Tajawal', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      padding: 20px;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 30px 20px;
+      width: 100%;
+      max-width: 370px;
+      box-shadow: 0 0 30px rgba(0,255,150,0.12);
+      text-align: center;
+    }
+
+    .contact-item {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px;
+      border-radius:12px;
+      transition: .25s;
+    }
+    .contact-item:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-save {
+      background: linear-gradient(90deg,#00e28f,#0ae1c8);
+      transition: .25s;
+    }
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow:0 0 18px rgba(0,226,143,.55);
+    }
+
+    .icon-img {
+      height: 22px;
+      filter: brightness(0) invert(1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="glass-card">
+
+    <!-- Replace with your image -->
+    <img src="profile.png"
+         alt="Profile"
+         class="w-28 h-28 rounded-full ring-4 ring-white mx-auto object-cover" />
+
+    <h1 class="mt-3 text-2xl font-bold" id="fullName">Your Full Name</h1>
+    <p class="text-white/85 text-sm mt-1" id="role">
+      Your Position / Title
+    </p>
+
+    <div class="mt-6 space-y-2 text-left">
+
+      <!-- Replace href values with your data -->
+      <a href="tel:0000000000" class="contact-item">
+        <img src="Picture1.png" class="icon-img" />
+        <span id="phone">+966 XX XXX XXXX</span>
+      </a>
+
+      <a href="mailto:example@email.com" class="contact-item">
+        <img src="Picture2.png" class="icon-img" />
+        <span class="break-all" id="email">example@email.com</span>
+      </a>
+
+      <a href="https://www.linkedin.com" target="_blank" class="contact-item">
+        <img src="Picture4.png" class="icon-img" />
+        <span id="linkedin">LinkedIn</span>
+      </a>
+
+      <a href="https://www.website.com" target="_blank" class="contact-item">
+        <img src="Picture3.png" class="icon-img" />
+        <span id="website">Website</span>
+      </a>
+    </div>
+
+    <!-- Save contact button -->
+    <button id="saveBtn"
+      class="btn-save mt-6 w-4/5 mx-auto text-white font-semibold py-2.5 rounded-full text-sm active:scale-[0.98]">
+      + Save contact
+    </button>
+  </main>
+
+  <script>
+    document.getElementById('saveBtn').addEventListener('click', () => {
+
+      const fullName = document.getElementById("fullName").innerText;
+      const phone = document.getElementById("phone").innerText;
+      const email = document.getElementById("email").innerText;
+      const website = document.getElementById("website").innerText;
+
+      const vcard = [
+        'BEGIN:VCARD','VERSION:3.0',
+        `FN:${fullName}`,
+        `TEL;TYPE=CELL,VOICE:${phone}`,
+        `EMAIL;TYPE=INTERNET:${email}`,
+        `URL:${website}`,
+        'END:VCARD'
+      ].join('\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fullName.replace(/\s/g,'_') + '.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+</body>
+</html>
